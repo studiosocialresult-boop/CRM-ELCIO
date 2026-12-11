@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+/*
+  Mesa de trabalho
+  O app é uma mesa de designer: cada tela é uma prancheta (artboard) branca
+  sobre o fundo cinza da área de trabalho, com o nome do quadro em cima,
+  como num arquivo de layout. As etapas do funil são amostras de cor.
+*/
+
+:root {
+  --pasteboard: #e4e6ea;
+  --pasteboard-deep: #d6d9df;
+  --artboard: #ffffff;
+  --ink: #18202e;
+  --graphite: #5e6675;
+  --hairline: #cdd1d8;
+  --hairline-soft: #e8eaee;
+  --magenta: #c8125f;
+  --magenta-soft: #fbe7f0;
+  --danger: #b4472e;
+  --ok: #17905a;
+}
+
+@theme inline {
+  --color-pasteboard: var(--pasteboard);
+  --color-pasteboard-deep: var(--pasteboard-deep);
+  --color-artboard: var(--artboard);
+  --color-ink: var(--ink);
+  --color-graphite: var(--graphite);
+  --color-hairline: var(--hairline);
+  --color-hairline-soft: var(--hairline-soft);
+  --color-magenta: var(--magenta);
+  --color-magenta-soft: var(--magenta-soft);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-frame: 4px;
+  --radius-field: 3px;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--pasteboard);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  font-feature-settings: "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+/*
+  Valores e contagens: algarismos alinhados pela base, mas proporcionais.
+  (Os tabulares desta fonte deixam o ponto de milhar largo demais.)
+*/
+.tabular {
+  font-variant-numeric: lining-nums proportional-nums;
+}
+
+::selection {
+  background: var(--magenta-soft);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--magenta);
+  outline-offset: 2px;
+}
+
+/*
+  Alças de seleção: os quatro quadradinhos de um objeto selecionado num
+  editor de layout. Usadas no cartão que está sendo arrastado no funil.
+*/
+.selection-handles {
+  position: relative;
+  outline: 1.5px solid var(--magenta);
+  outline-offset: 3px;
+}
+.selection-handles::before,
+.selection-handles::after,
+.selection-handles > .handle-bl,
+.selection-handles > .handle-br {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: var(--artboard);
+  border: 1.5px solid var(--magenta);
+  pointer-events: none;
+}
+.selection-handles::before {
+  top: -7px;
+  left: -7px;
+}
+.selection-handles::after {
+  top: -7px;
+  right: -7px;
+}
+.selection-handles > .handle-bl {
+  bottom: -7px;
+  left: -7px;
+}
+.selection-handles > .handle-br {
+  bottom: -7px;
+  right: -7px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
